@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+PARENT="$(dirname -- "$ROOT")"
+NAME="lamer-ai-0.14"
+OUT="$PARENT/LamerAI-0.14-Source.zip"
+TMP="$PARENT/$NAME"
+rm -rf "$TMP" "$OUT"
+mkdir -p "$TMP"
+cp -a "$ROOT/." "$TMP/"
+rm -rf "$TMP/build" "$TMP/.git" "$TMP/__pycache__"
+find "$TMP" -type d -name __pycache__ -prune -exec rm -rf {} +
+find "$TMP" -type f \( -name '*.pyc' -o -name '*.o' -o -name '*.a' -o -name '*.so' -o -name '*.gguf' -o -name '*.onnx' -o -name '*.log' \) -delete
+(cd "$PARENT" && zip -qr -9 "$OUT" "$NAME")
+unzip -tq "$OUT"
+ls -lh "$OUT"
